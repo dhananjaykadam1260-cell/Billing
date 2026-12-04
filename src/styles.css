@@ -1,0 +1,127 @@
+/* Fonts: Arimo is the free Arial-metric match for the sample bill's
+   Arial/Helvetica-style bold; Tinos is used for the PAID stamp.
+   Loaded in index.html. */
+:root {
+  --bill-font: 'Arimo', Arial, Helvetica, sans-serif;
+  --stamp-font: 'Tinos', 'Times New Roman', Times, serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--bill-font); background: #eef1f5; color: #111; font-size: 14px; line-height: 1.3; }
+input, select, textarea, button { font-family: inherit; }
+
+/* ---------- App chrome ---------- */
+.topbar { background: #1f3a5f; color: #fff; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+.topbar h1 { margin: 0; font-size: 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.topbar select { padding: 8px; border-radius: 4px; border: 0; max-width: 100%; min-width: 0; font-size: 14px; }
+.btn { border: 0; border-radius: 4px; padding: 9px 12px; min-height: 36px; font-size: 13px; font-weight: bold; background: #fff; color: #1f3a5f; cursor: pointer; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.primary { background: #f5b82e; color: #111; }
+.btn.danger { background: #c0392b; color: #fff; }
+.btn.small { padding: 4px 8px; min-height: 30px; }
+
+/* ---------- Layout: stacked on phones/tablets, side-by-side on laptops ---------- */
+.layout { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 12px; align-items: start; }
+@media (min-width: 1100px) {
+  .layout { grid-template-columns: 380px minmax(0, 1fr); padding: 16px; }
+}
+main { min-width: 0; }
+
+/* ---------- Form ---------- */
+.form { background: #fff; border-radius: 8px; padding: 14px; box-shadow: 0 1px 3px rgba(0, 0, 0, .1); min-width: 0; }
+.form h2 { font-size: 12px; color: #1f3a5f; text-transform: uppercase; letter-spacing: .5px; margin: 16px 0 8px; border-bottom: 1px solid #e3e7ee; padding-bottom: 4px; }
+.form h2:first-child { margin-top: 0; }
+.fld { display: block; font-size: 12px; color: #444; margin-bottom: 8px; }
+.fld input, .fld textarea, .fld select { display: block; width: 100%; margin-top: 3px; padding: 7px 8px; border: 1px solid #bbb; border-radius: 4px; font-size: 14px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.itemrow { display: grid; grid-template-columns: 1.6fr .6fr .9fr 1fr 30px; gap: 4px; margin-bottom: 4px; align-items: center; }
+.itemrow input { width: 100%; min-width: 0; padding: 6px 5px; font-size: 13px; border: 1px solid #bbb; border-radius: 4px; }
+.itemhead { font-size: 11px; color: #666; }
+.check { display: flex; align-items: center; gap: 8px; font-weight: bold; margin-top: 8px; }
+
+/* ---------- Bill (mirrors the sample purchase bill) ---------- */
+.bill {
+  position: relative;
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
+  font-family: var(--bill-font);
+  font-size: clamp(9px, 1.5vw, 12px);
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.ttl { text-align: center; font-size: 1.9em; font-weight: 700; letter-spacing: .5px; padding: .35em 0 .3em; border-bottom: 1px solid #000; }
+
+table.grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.grid td, .grid th { border: 1px solid #000; padding: .35em .5em; vertical-align: top; overflow-wrap: anywhere; }
+.seller { width: 56%; }
+.small { width: 22%; }
+.co { font-weight: 700; font-size: 1.15em; text-transform: uppercase; margin-bottom: .15em; }
+.lbl { font-size: .82em; color: #222; }
+.strong { font-weight: 700; font-size: 1.15em; }
+
+.supplier { min-height: 230px; }
+.supName { font-size: 1.5em; font-weight: 700; margin: 1.2em 0 .9em 1.8em; }
+.supState { margin: 0 0 .5em 1.8em; font-size: 1.15em; }
+.kv { border-collapse: collapse; font-size: .92em; }
+.kv td { border: 0; padding: .15em .6em .15em 0; }
+.refs { min-height: 230px; }
+
+table.lines { table-layout: fixed; }
+.lines th { font-size: .9em; text-align: center; font-weight: 700; line-height: 1.15; }
+.lines .sn { width: 9%; }
+.lines .qty { width: 15%; }
+.lines .rate { width: 14%; }
+.lines .per { width: 8%; }
+.lines .amt { width: 19%; }
+.lines td { height: 1.9em; }
+.lines .r { text-align: right; white-space: nowrap; }
+.lines .c { text-align: center; }
+.other { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
+
+.words { border: 1px solid #000; border-top: none; padding: .5em .6em; }
+
+.stamp {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-20deg);
+  border: .45em double #5b2bd6;
+  color: rgba(91, 43, 214, .7);
+  font-family: var(--stamp-font);
+  font-weight: 700;
+  font-size: clamp(26px, 6vw, 60px);
+  letter-spacing: .1em;
+  padding: .05em .45em;
+  pointer-events: none;
+  background: rgba(255, 255, 255, .15);
+  white-space: nowrap;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  .topbar h1 { width: 100%; font-size: 16px; }
+  .actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .actions .btn { width: 100%; }
+  .topbar select { grid-column: 1 / -1; width: 100%; }
+  .grid2 { grid-template-columns: 1fr; }
+  .fld input, .fld textarea, .fld select { font-size: 16px; } /* stops iOS zoom-on-focus */
+  .itemrow input { font-size: 14px; }
+  .supName, .supState { margin-left: .6em; }
+  .supplier, .refs { min-height: 0; }
+  .grid td, .grid th { padding: .3em .35em; }
+}
+
+/* ---------- Printing: only the bill, A4 ---------- */
+@media print {
+  @page { size: A4; margin: 8mm; }
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .layout { display: block; padding: 0; }
+  .bill { max-width: none; border-width: 1.5px; font-size: 11pt; }
+  .stamp { font-size: 54pt; }
+}
