@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import Bill from './Bill.jsx';
 import { computeTotals, nextInvNo, todayISO } from './utils.js';
 
@@ -43,7 +43,33 @@ export default function App() {
   const [bills, setBills] = useState(loadBills);
   const [bill, setBill] = useState(() => emptyBill(loadBills()));
   const [selected, setSelected] = useState('');
+  const [downloading, setDownloading] = useState(false);
+  const billRef = useRef(null);
   const totals = useMemo(() => computeTotals(bill), [bill]);
+
+  // Creates a PDF file of the bill and downloads it (no print dialog).
+  const downloadPdf = async () => {
+    if (!billRef.current) return;
+    setDownloading(true);
+    try {
+      const html2pdf = (await import('html2pdf.js')).default;
+      const safeNo = String(bill.invNo || 'draft').replace(/[^\w.-]+/g, '_');
+      await html2pdf()
+        .set({
+          margin: 8,
+          filename: `bill-${safeNo}.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        })
+        .from(billRef.current)
+        .save();
+    } catch (err) {
+      alert('Could not create the PDF. Try Print / PDF instead.');
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   const setTop = (key, value) => setBill(b => ({ ...b, [key]: value }));
   const setGroup = (group, key, value) =>
@@ -105,7 +131,10 @@ export default function App() {
           </select>
           <button className="btn" onClick={loadBill} disabled={selected === ''}>Load</button>
           <button className="btn danger" onClick={deleteBill} disabled={selected === ''}>Delete</button>
-          <button className="btn primary" onClick={() => window.print()}>Print / PDF</button>
+          <button className="btn primary" onClick={downloadPdf} disabled={downloading}>
+            {downloading ? 'Preparing…' : 'Download PDF'}
+          </button>
+          <button className="btn" onClick={() => window.print()}>Print</button>
         </div>
       </header>
 
@@ -174,7 +203,9 @@ export default function App() {
         </aside>
 
         <main>
-          <Bill bill={bill} t={totals} />
+          <div ref={billRef}>
+            <Bill bill={bill} t={totals} />
+          </div>
         </main>
       </div>
     </>
